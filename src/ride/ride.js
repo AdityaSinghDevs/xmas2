@@ -267,8 +267,8 @@ export async function startRide(renderer) {
   async function card() {
     const c = canvas(1080, CARD_H), g = c.getContext('2d'), W = 1080, H = CARD_H
     // the final lines, in their own band under the scene (words: content.js)
-    const rows = [...AFTER.notes.map(t => [t, 58, FONT.hand]), ...(PARADISE ? [[PARADISE + ' ♥', 66, FONT.hand, 14]] : []), ...FOREVER.map((t, i) => [t, 40, FONT.hand, i ? 0 : 24])]
-    await Promise.all([document.fonts.load(`58px ${FONT.hand}`)]).catch(() => {})
+    const rows = [...AFTER.notes.map(t => [t, 58, 'Cookie']), ...(PARADISE ? [[PARADISE + ' ♥', 66, 'Cookie', 14]] : []), ...FOREVER.map((t, i) => [t, 40, 'Cookie', i ? 0 : 24])]
+     await Promise.all([document.fonts.load('58px Cookie')]).catch(() => {})
     const need = rows.reduce((n, [, size, , gap = 0]) => n + size * 1.12 + gap, 0), fit = Math.min(1, 440 / need)
     g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#f8e8c2'
     let y = 1278 + (440 - need * fit) / 2
@@ -288,7 +288,7 @@ export async function startRide(renderer) {
     sheet(letterSides()[1], 555, 1730, 480, 392, .012)
     g.strokeStyle = foil(g, 0, 0, W, H); g.lineWidth = 8; g.strokeRect(20, 20, W - 40, H - 40)
     g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillStyle = foil(g, 360, 2124, 1040, 2344)
-    g.font = `76px ${FONT.hand}`; g.fillText(ENVELOPE.midnight, 710, 2204, 660); g.font = `96px ${FONT.hand}`; g.fillText(NAME, 710, 2286); g.font = `italic 32px ${FONT.body}`; g.fillText(FINALE.postcard, 710, 2336, 660)
+    g.font = '76px Cookie'; g.fillText(ENVELOPE.midnight, 710, 2204, 660); g.font = '96px Cookie'; g.fillText(NAME, 710, 2286); g.font = `italic 32px ${FONT.body}`; g.fillText(FINALE.postcard, 710, 2336, 660)
     const photo = new Image(); photo.src = 'art/us_1.webp'
     try { await photo.decode(); g.save(); g.translate(205, 2239); g.rotate(-.04); g.fillStyle = '#e8dcbc'; g.fillRect(-148, -105, 296, 210)
       const p = Math.max(276 / photo.width, 190 / photo.height); g.beginPath(); g.rect(-138, -95, 276, 190); g.clip(); g.drawImage(photo, -photo.width * p / 2, -photo.height * p / 2, photo.width * p, photo.height * p); g.restore() } catch {}
