@@ -33,7 +33,7 @@ export const FLOW = {
   errands: ['tree', 'wish', 'send-off', 'match', 'wrap up', 'cocoa'],
   next: ['Wish tied. Turn the page and see your tree off →', 'It’s gone ahead, with no light. Find it a match →', 'Match in pocket. It’s freezing: dress warm →', 'Warm enough. One thing for the road →', 'Someone laughed at the cocoa. Sounded familiar. Now go after your tree →'],
 }
-export const WISH = { title: 'Tie a Wish', prompt: 'a wish for yourself, for the new year', own: 'write it here', done: 'it travels with your tree' }
+export const WISH = { title: "Tie a Wish, It'll come true", prompt: 'a wish for yourself, for the new year', own: 'write it here', done: 'it travels with your tree' }
 export const WINDOW = { title: 'See It Off', prompt: 'your tree is leaving. wipe the glass', message: 'See, There it goes.', after: 'your tree and your wish, on the way.', plain: 'it left a while ago.' }
 export const DOORS = { title: 'Find the Match', prompt: 'your tree left with no light. a match is hiding behind one door', stamp: 'MATCHES', items: [
   'A button. Nobody knows whose.', 'One hug, payable in person. No expiry.', 'Your laugh. Still my favourite sound.',
