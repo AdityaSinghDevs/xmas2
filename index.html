@@ -6,6 +6,7 @@ body::after{inset:0;background:radial-gradient(ellipse at 45% 40%,#0000 45%,#000
 body::before{inset:-50%;opacity:.09;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");animation:g .6s steps(4) infinite}
 @keyframes g{25%{transform:translate(3%,-2%)}50%{transform:translate(-2%,3%)}75%{transform:translate(2%,2%)}}
 </style></head><body>
+
 <form name="wish" method="POST" data-netlify="true" hidden><input type="hidden" name="form-name" value="wish" /><input type="text" name="wish" /></form>
 <script>/* every load starts clean; only "ride again" (ride/after.js) keeps what she made. Must run before the game's modules. */
 try { if (!sessionStorage.getItem('again')) ['tree', 'wish', 'outfits'].forEach(k => localStorage.removeItem(k)) } catch {}</script>
