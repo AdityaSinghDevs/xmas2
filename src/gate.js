@@ -2,6 +2,7 @@
 import { GATE } from './content'
 import { F, sfx, wake } from './kit'
 import { hand } from './hand'
+import { back } from './resume'
 
 const Q = new URLSearchParams(location.search)
 // Passing the door reloads the page into a plain scrapbook: nothing the door set up is alive past it.
@@ -10,7 +11,7 @@ let through = false
 try { through = !!sessionStorage.getItem('through'); sessionStorage.removeItem('through') } catch {}
 let again = false
 try { again = !!sessionStorage.getItem('again') } catch {}
-const skip = !GATE.on || through || again || (import.meta.env.DEV && ['page', 'ride', 'finale', 'letter', 'tour', 'shop', 'flight', 'museum', 'hall', 'parchments', 'gather', 'tree'].some(k => Q.has(k)))
+const skip = !GATE.on || through || again || back || (import.meta.env.DEV && ['page', 'ride', 'finale', 'letter', 'tour', 'shop', 'flight', 'museum', 'hall', 'parchments', 'gather', 'tree'].some(k => Q.has(k)))
 if (!skip) door()
 
 function door() {

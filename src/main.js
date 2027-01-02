@@ -25,6 +25,7 @@ import tree from './pages/tree'
 import dolls from './pages/dolls'
 import { peek, thief } from './pages/robin'
 import { cueSlip } from './slip'
+import { back as resumed } from './resume'
 import { mark, report, watch, crashed } from './report'
 
 document.title = TAB_TITLE
@@ -102,7 +103,7 @@ station.depart = async () => {
     const go = await startRide(renderer)
     mark('7 drawing the first frame')
     let shown = false
-    ride = ms => { go(ms); if (!shown) { shown = true; arrived() } }
+    ride = ms => { go(ms); if (!shown) { shown = true; arrived(); closeBook() } }
   } catch (err) { console.error(err); report(String(err?.stack || err).slice(0, 600)) }
 }
 const backs = pages.map((_, i) => { const c = canvas(), g = c.getContext('2d'); paper(g, i ? '#d9caa4' : '#6d2b2b'); if (BACKS[i]) wrap(g, BACKS[i], 512, 560, 800, 112, `74px ${F.note}`, INK); return tex(c) })
@@ -110,11 +111,16 @@ const fronts = pages.map(p => { p.canvas = canvas(); p.ctx = p.canvas.getContext
 book = new Book(scene, pages.map((p, i) => ({ front: fronts[i], back: backs[i], stiff: p.stiff })))
 book.i = Math.min(pages.length - 1, +new URLSearchParams(location.search).get('page') || 0)
 if (book.i) pages[0].locked = false
+// the scrapbook is never seen again once the train is drawing, so hand back its memory (about 250 MB of graphics)
+function closeBook() {
+  for (const t of [...fronts, ...backs]) { t.dispose(); t.image.width = t.image.height = 0 }
+  key.shadow.map?.dispose(); key.shadow.map = null
+}
 let on_ = -1, state = ''
 crashed()
 window.__where = () => `book B${book.i + 1} (?page=${book.i})` // for the notes tool (public/notes.js)
 const Q = new URLSearchParams(location.search)
-if (Q.has('ride') || Q.has('finale') || Q.has('tour') || Q.has('shop') || Q.has('flight') || Q.has('museum') || Q.has('hall') || Q.has('parchments') || Q.has('gather') || Q.has('letter') || sessionStorage.getItem('again')) setTimeout(() => sessionStorage.removeItem('again'), 200), setTimeout(() => station.depart(), 100) // dev: ?tour  ?ride=0.5  ?finale=seconds-after-the-flight  ?tree=seconds-after-peak
+if (Q.has('ride') || Q.has('finale') || Q.has('tour') || Q.has('shop') || Q.has('flight') || Q.has('museum') || Q.has('hall') || Q.has('parchments') || Q.has('gather') || Q.has('letter') || sessionStorage.getItem('again') || resumed) setTimeout(() => sessionStorage.removeItem('again'), 200), setTimeout(() => station.depart(), 100) // dev: ?tour  ?ride=0.5  ?finale=seconds-after-the-flight  ?tree=seconds-after-peak
 
 function turn(dir) {
   if (book.turning) return

@@ -1,5 +1,7 @@
 # HANDOFF: read this first (new chat)
 
+> v205: resume keeps parchments hung; checkpoint only from T 162.
+> v204 (2 Jan): her laptop reloads after the town line. Freed book memory once the ride draws (main.js closeBook); crash recovery (src/resume.js, only after the gathering starts: 3 returns before it, 2 at his line, then the letter; keeps tree/outfits). Headless tests only; her laptop not confirmed.
 > v203 (31 Dec): flocks and their camera swing round the clock tower (fetch.js, simulated only). Final lines (AFTER.notes, PARADISE, FOREVER, SAVE_GUIDE) stay on screen and are in picture + GIF. Wish sends on tying (wishSend.js). No dist built.
 > v202: his parchments in. She uses desktop only. Next: poetic AFTER.notes.
 > v201: his letter and end lines in. Next: suggestions for parchments and AFTER.notes (NOTES_FIXES log).

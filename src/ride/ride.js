@@ -24,6 +24,7 @@ import { rideTune, swell } from './music'
 import { burst as fireworks } from './burst'
 import { fetcher } from './fetch'
 import { sendWish } from '../wishSend'
+import { back, keep } from '../resume'
 import { birds, curve } from '../birds'
 import { tour } from './tour'
 import { gathering } from './gather'
@@ -372,7 +373,7 @@ export async function startRide(renderer) {
   // dev: ?parchments opens on the whole tree just before the robins leave (tap for music)
   // dev: ?letter opens just before the envelope
   // dev: ?gather opens on the way down from her name, just before the town gathers (tap for music)
-  let jump = Q.has('parchments') || Q.has('gather') || Q.has('letter'), mute = jump
+  let jump = Q.has('parchments') || Q.has('gather') || Q.has('letter') || !!back, mute = jump
   if (jump) startFlight()
   if (Q.has('flight') || Q.has('finale')) { startFlight(); if (Q.has('finale')) { skip = act1.END + (+Q.get('finale') || 0); song.start(SONG.peak + skip) } }
   // the line has ended: one unbroken move off the platform to the robin, the lights changing on the way
@@ -438,7 +439,7 @@ export async function startRide(renderer) {
   let last = performance.now()
   window.__where = () => phase === 'finale' ? `finale T ${T.toFixed(0)}${flying ? ' (flight)' : ''}` : `ride ${(dist / w.length).toFixed(3)} (${phase})`
   return function frame(ms) {
-    if (jump) { jump = false; flyFrame(act1.STILL + 9); toTree(); F = 12; surged = 9; if (Q.has('gather') || Q.has('letter')) { T = Q.has('letter') ? 224 : 160; burstAt = 1; tapped = 150 } else { T = 56; waitTap = Q.has('build') ? 0 : CONTROLS.fetch.wait - 3 } }
+    if (jump) { jump = false; flyFrame(act1.STILL + 9); toTree(); F = 12; surged = 9; if (back || Q.has('gather') || Q.has('letter')) { T = back === 'letter' || Q.has('letter') ? 224 : back === 'his' ? 212 : 160; burstAt = 1; tapped = 150; if (back) { flocks.start(camera, tree); fu = flocks.DUR; cards.begin(camera, camera.position.clone()); cards.step(1e5); rise = 1 } } else { T = 56; waitTap = Q.has('build') ? 0 : CONTROLS.fetch.wait - 3 } }
     if (flying) { t0 ??= ms; const real0 = (ms - last) / 1000; song.tick(real0); last = ms; const el_ = (ms - t0) / 1000; flyFrame(Q.has('at') ? +Q.get('at') : Math.max(0, el_ - (lift ? HOLD : 0)) + skip, lift ? el_ / RISE : 1); if (tapAt >= 0) show0(tapAt += Math.min(.05, real0), -1, camera, renderer.domElement.height); if (loud && song.at >= SONG.surge) toTree(); return }
     const real = (ms - last) / 1000, dt = Math.min(real, Q.has('fast') ? 1 : .05); last = ms
     song.tick(Q.has('fast') ? dt : real)
@@ -695,7 +696,8 @@ export async function startRide(renderer) {
     if (!shouts && T > 183 && T < 197) shouts = FINALE.shouts.map((s, i) => { const d = document.body.appendChild(document.createElement('div')); d.className = 'shout'; d.textContent = s; const [x, y] = [[7, 24], [62, 19], [9, 61], [64, 55]][i]; d.style.cssText = `left:${x}%;top:${y}%;rotate:${i % 2 ? 4 : -5}deg;transition-delay:${i * .7}s`; d.offsetWidth; d.classList.add('on'); return d })
     if (shouts && (T < 183 || T > 196)) { const gone = shouts; shouts = null; gone.forEach(d => { d.style.transitionDelay = '0s'; d.classList.remove('on'); setTimeout(() => d.remove(), 500) }) }
     if (T > 227) letter.show() // S8: the envelope and his letter
-    closed = letter.done; document.querySelector('.w.h')?.classList.toggle('high', closed); say('h', closed ? '' : !cards.running && !away && !burstAt && T > 52 ? (waitTap > 6.4 ? FINALE.tap : '') : cards.hint)
+    closed = letter.done
+    if (T > 162) keep(closed ? '' : T > 227 ? 'letter' : 'gather'); document.querySelector('.w.h')?.classList.toggle('high', closed); say('h', closed ? '' : !cards.running && !away && !burstAt && T > 52 ? (waitTap > 6.4 ? FINALE.tap : '') : cards.hint)
     act1.handoff(dt, T, ease((T - 27) / 13))
   }
 }
